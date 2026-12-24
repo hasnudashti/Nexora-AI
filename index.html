@@ -54,11 +54,22 @@ function selectTool(name){
 document.getElementById('heading').innerText=name;
 document.getElementById('reply').innerText=name+' selected. AI connection will be added next.';
 }
-function ask(){
-let q=document.getElementById('question').value;
+
+async function ask(){
+let q=document.getElementById('question').value.trim();
+let reply=document.getElementById('reply');
 if(!q)return;
-document.getElementById('reply').innerText='Your question: '+q+'\nAI connection will be added in the next step.';
+reply.innerText='Connecting...';
+try{
+let r=await fetch('https://nexora-ai.hasnudashti167.workers.dev/api/chat',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({message:q,mode:'chat'})
+});
+let d=await r.json();
+if(!r.ok)throw new Error(d.error||'AI error');
+reply.innerText=d.reply||'No answer received';
+}catch(e){
+reply.innerText='Error: '+e.message;
 }
-</script>
-</body>
-</html>
+}
