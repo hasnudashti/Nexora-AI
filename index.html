@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#111a30;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#8b9cff}
+main{max-width:850px;margin:35px auto;padding:20px;text-align:center}
+h1{font-size:36px}
+p{color:#aab4ce}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:30px 0}
+.tool{background:#151f38;border:1px solid #293858;border-radius:14px;padding:24px;color:white;cursor:pointer}
+.tool:hover{border-color:#8194ff}
+.chat{background:#151f38;padding:20px;border-radius:15px}
+input{width:75%;padding:14px;border-radius:9px;border:0}
+button{padding:14px;background:#687fff;color:white;border:0;border-radius:9px;cursor:pointer}
+#reply{padding:15px;color:#dbe2ff;white-space:pre-wrap}
+footer{padding:25px;color:#8792ad}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ NEXORA AI</div>
+<div>AI STUDIO</div>
+</header>
+<main>
+<h1>Welcome to Nexora AI</h1>
+<p>Your All-in-One AI Assistant</p>
+
+<div class="tools">
+<div class="tool" onclick="selectTool('AI Chat')">🤖<h3>AI Chat</h3></div>
+<div class="tool" onclick="selectTool('Image Generator')">🎨<h3>Image AI</h3></div>
+<div class="tool" onclick="selectTool('Video Generator')">🎬<h3>Video AI</h3></div>
+<div class="tool" onclick="selectTool('Voice Generator')">🎙️<h3>Voice AI</h3></div>
+<div class="tool" onclick="selectTool('YouTube Assistant')">▶️<h3>YouTube AI</h3></div>
+<div class="tool" onclick="selectTool('Writing Assistant')">✍️<h3>Writing AI</h3></div>
+</div>
+
+<div class="chat">
+<h2 id="heading">🤖 AI Chat</h2>
+<input id="question" placeholder="Ask anything...">
+<button onclick="ask()">Send</button>
+<div id="reply">Welcome! Your Nexora AI interface is ready.</div>
+</div>
+</main>
+<footer align="center">© 2026 Nexora AI. All rights reserved.</footer>
+<script>
+function selectTool(name){
+document.getElementById('heading').innerText=name;
+document.getElementById('reply').innerText=name+' selected. AI connection will be added next.';
+}
+function ask(){
+let q=document.getElementById('question').value;
+if(!q)return;
+document.getElementById('reply').innerText='Your question: '+q+'\nAI connection will be added in the next step.';
+}
+</script>
+</body>
+</html>
