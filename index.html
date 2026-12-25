@@ -4,71 +4,335 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexora AI</title>
+<title>Nexora AI - AI Studio</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif}
-header{padding:20px;background:#111a30;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#8b9cff}
-main{max-width:850px;margin:35px auto;padding:20px;text-align:center}
-h1{font-size:36px}
-p{color:#aab4ce}
-.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:30px 0}
-.tool{background:#151f38;border:1px solid #293858;border-radius:14px;padding:24px;color:white;cursor:pointer}
-.tool:hover{border-color:#8194ff}
-.chat{background:#151f38;padding:20px;border-radius:15px}
-input{width:75%;padding:14px;border-radius:9px;border:0}
-button{padding:14px;background:#687fff;color:white;border:0;border-radius:9px;cursor:pointer}
-#reply{padding:15px;color:#dbe2ff;white-space:pre-wrap}
-footer{padding:25px;color:#8792ad}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d1b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 18px 20px;
+  background: #111a30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #8b9cff;
+}
+
+main {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 34px;
+}
+
+p {
+  color: #aab4ce;
+  line-height: 1.5;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.tool {
+  background: #151f38;
+  border: 1px solid #293858;
+  border-radius: 14px;
+  padding: 20px 10px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.tool:hover,
+.tool.active {
+  border-color: #8194ff;
+  background: #1c2948;
+}
+
+.tool h3 {
+  margin-bottom: 5px;
+}
+
+.chat {
+  background: #151f38;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #293858;
+}
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #354568;
+  background: #080d1b;
+  color: white;
+  font-size: 16px;
+  resize: vertical;
+  margin: 10px 0;
+}
+
+textarea:focus {
+  outline: 2px solid #687fff;
+}
+
+button {
+  padding: 13px 25px;
+  background: #687fff;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#reply {
+  padding: 16px;
+  margin-top: 15px;
+  color: #dbe2ff;
+  background: #0d1529;
+  border-radius: 9px;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 55px;
+}
+
+footer {
+  padding: 25px;
+  color: #8792ad;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 27px;
+  }
+
+  main {
+    padding: 14px;
+  }
+
+  .tools {
+    gap: 9px;
+  }
+
+  .tool {
+    padding: 16px 6px;
+  }
+}
 </style>
-</head
+</head>
+
 <body>
+
 <header>
-<div class="logo">✦ NEXORA AI</div>
-<div>AI STUDIO</div>
+  <div class="logo">✦ NEXORA AI</div>
+  <div>AI STUDIO</div>
 </header>
+
 <main>
-<h1>Welcome to Nexora AI</h1>
-<p>Your All-in-One AI Assistant</p>
 
-<div class="tools">
-<div class="tool" onclick="selectTool('AI Chat')">🤖<h3>AI Chat</h3></div>
-<div class="tool" onclick="selectTool('Image Generator')">🎨<h3>Image AI</h3></div>
-<div class="tool" onclick="selectTool('Video Generator')">🎬<h3>Video AI</h3></div>
-<div class="tool" onclick="selectTool('Voice Generator')">🎙️<h3>Voice AI</h3></div>
-<div class="tool" onclick="selectTool('YouTube Assistant')">▶️<h3>YouTube AI</h3></div>
-<div class="tool" onclick="selectTool('Writing Assistant')">✍️<h3>Writing AI</h3></div>
-</div>
+  <h1>Welcome to Nexora AI</h1>
+  <p>Your All-in-One AI Assistant</p>
 
-<div class="chat">
-<h2 id="heading">🤖 AI Chat</h2>
-<input id="question" placeholder="Ask anything...">
-<button onclick="ask()">Send</button>
-<div id="reply">Welcome! Your Nexora AI interface is ready.</div>
-</div>
+  <div class="tools">
+
+    <button class="tool active" type="button"
+      onclick="selectTool('chat', this)">
+      🤖
+      <h3>AI Chat</h3>
+      <small>Ask anything</small>
+    </button>
+
+    <button class="tool" type="button"
+      onclick="selectTool('image', this)">
+      🎨
+      <h3>Image AI</h3>
+      <small>Coming soon</small>
+    </button>
+
+    <button class="tool" type="button"
+      onclick="selectTool('video', this)">
+      🎬
+      <h3>Video AI</h3>
+      <small>Coming soon</small>
+    </button>
+
+    <button class="tool" type="button"
+      onclick="selectTool('voice', this)">
+      🎙️
+      <h3>Voice AI</h3>
+      <small>Coming soon</small>
+    </button>
+
+    <button class="tool" type="button"
+      onclick="selectTool('youtube', this)">
+      ▶️
+      <h3>YouTube AI</h3>
+      <small>Coming soon</small>
+    </button>
+
+    <button class="tool" type="button"
+      onclick="selectTool('writing', this)">
+      ✍️
+      <h3>Writing AI</h3>
+      <small>AI writing assistant</small>
+    </button>
+
+  </div>
+
+  <div class="chat">
+
+    <h2 id="heading">🤖 AI Chat</h2>
+
+    <p id="description">
+      Write your question below and Nexora AI will answer.
+    </p>
+
+    <textarea
+      id="question"
+      placeholder="Type your message here..."
+    ></textarea>
+
+    <button id="sendBtn" type="button" onclick="ask()">
+      Send
+    </button>
+
+    <div id="reply" aria-live="polite">
+      Welcome! Nexora AI is ready.
+    </div>
+
+  </div>
+
 </main>
-<footer align="center">© 2026 Nexora AI. All rights reserved.</footer>
+
+<footer>
+  © 2026 Nexora AI. All rights reserved.
+</footer>
+
 <script>
-function selectTool(name){
-document.getElementById('heading').innerText=name;
-document.getElementById('reply').innerText=name+' selected. AI connection will be added next.';
+let currentMode = "chat";
+
+function selectTool(mode, button) {
+  document.querySelectorAll(".tool").forEach(function(item) {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  const heading = document.getElementById("heading");
+  const description = document.getElementById("description");
+  const reply = document.getElementById("reply");
+
+  currentMode = mode;
+
+  if (mode === "chat") {
+    heading.innerText = "🤖 AI Chat";
+    description.innerText = "Write your question below and Nexora AI will answer.";
+    reply.innerText = "AI Chat selected. Ask your question.";
+  } 
+  else if (mode === "writing") {
+    heading.innerText = "✍️ Writing Assistant";
+    description.innerText = "Ask Nexora AI to write, improve or correct your text.";
+    reply.innerText = "Writing Assistant selected. What would you like to write?";
+  } 
+  else {
+    heading.innerText = "Coming Soon";
+    description.innerText = "This feature is not connected yet.";
+    reply.innerText = "This feature needs a separate AI service. Chat and Writing AI are available.";
+  }
 }
-async function ask(){
-let q=document.getElementById('question').value.trim();
-let reply=document.getElementById('reply');
-if(!q)return;
-reply.innerText='Connecting...';
-try{
-let r=await fetch('https://nexora-ai.hasnudashti167.workers.dev/api/chat',{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({message:q,mode:'chat'})
+
+async function ask() {
+  const question = document.getElementById("question");
+  const reply = document.getElementById("reply");
+  const sendBtn = document.getElementById("sendBtn");
+
+  const message = question.value.trim();
+
+  if (!message) {
+    reply.innerText = "Please type a message first.";
+    return;
+  }
+
+  if (currentMode !== "chat" && currentMode !== "writing") {
+    reply.innerText = "This feature is coming soon. Please select AI Chat or Writing AI.";
+    return;
+  }
+
+  sendBtn.disabled = true;
+  sendBtn.innerText = "Please wait...";
+  reply.innerText = "Connecting to Nexora AI...";
+
+  try {
+    const response = await fetch(
+      "https://nexora-ai.hasnudashti167.workers.dev/api/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: message,
+          mode: currentMode
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI connection failed. Please try again.");
+    }
+
+    reply.innerText = data.reply || "No answer received.";
+
+  } catch (error) {
+    reply.innerText = "Connection Error: " + error.message;
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.innerText = "Send";
+  }
+}
+
+document.getElementById("question").addEventListener("keydown", function(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    ask();
+  }
 });
-let d=await r.json();
-if(!r.ok)throw new Error(d.error||'AI error');
-reply.innerText=d.reply||'No answer received';
-}catch(e){
-reply.innerText='Error: '+e.message;
-}
-}
+</script>
+
+</body>
+</html>
