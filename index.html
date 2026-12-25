@@ -161,18 +161,54 @@ button.innerText=mode==="writing"?"Generate Writing":inputId==="youtubeInput"?"C
 }
 </script>
 
+
 <script>
 const IMAGE_API = "https://nexora-ai.hasnudashti167.workers.dev/api/image";
+const EDIT_API = "https://nexora-ai.hasnudashti167.workers.dev/api/image-edit";
 
 document.getElementById("image").innerHTML = `
-  <h2>🎨 Nexora Image AI</h2>
-  <p>Describe the image you want to create.</p>
-  <textarea id="imagePrompt" placeholder="Example: A beautiful mountain landscape at sunset..."></textarea>
-  <button id="generateImageBtn" onclick="generateNexoraImage(this)">Generate Image</button>
-  <div id="imageStatus" class="output">Your image will appear here.</div>
-  <div id="imageResult"></div>
-  <button class="back" onclick="goHome()">Back</button>
+<h2>🎨 Nexora Image AI</h2>
+
+<h3>✨ Create New Image</h3>
+<textarea id="imagePrompt" placeholder="Describe your image..."></textarea>
+<button onclick="generateNexoraImage(this)">Generate Image</button>
+
+<hr style="margin:22px 0;border-color:#293957">
+
+<h3>🖼️ Upload & Edit Photo</h3>
+<input type="file" id="editPhoto" accept="image/jpeg,image/png,image/webp">
+
+<div id="photoPreview"></div>
+
+<textarea id="editPrompt" placeholder="Example: Change background to a beautiful beach..."></textarea>
+
+<button onclick="editNexoraPhoto(this)">Edit My Photo</button>
+
+<div id="imageStatus" class="output">Your result will appear here.</div>
+<div id="imageResult"></div>
+
+<button class="back" onclick="goHome()">Back</button>
 `;
+
+document.getElementById("editPhoto").addEventListener("change", function() {
+  const preview = document.getElementById("photoPreview");
+  preview.innerHTML = "";
+  const file = this.files[0];
+  if (!file) return;
+
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    document.getElementById("imageStatus").innerText = "Use JPG, PNG or WEBP.";
+    this.value = "";
+    return;
+  }
+
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(file);
+  img.style.width = "100%";
+  img.style.maxHeight = "300px";
+  img.style.objectFit = "contain";
+  preview.appendChild(img);
+});
 
 async function generateNexoraImage(button) {
   const prompt = document.getElementById("imagePrompt").value.trim();
@@ -180,47 +216,29 @@ async function generateNexoraImage(button) {
   const result = document.getElementById("imageResult");
 
   if (!prompt) {
-    status.innerText = "Please describe your image first.";
+    status.innerText = "Please describe your image.";
     return;
   }
 
   button.disabled = true;
-  status.innerText = "Creating your image. Please wait...";
+  status.innerText = "Creating image...";
   result.innerHTML = "";
 
   try {
     const response = await fetch(IMAGE_API, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: prompt })
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({prompt})
     });
 
     const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Image generation failed.");
-    }
-
-    if (!data.dataURI) {
-      throw new Error("No image received.");
-    }
+    if (!response.ok) throw new Error(data.error || "Generation failed.");
 
     const img = document.createElement("img");
     img.src = data.dataURI;
-    img.alt = "Nexora AI generated image";
     img.style.width = "100%";
     img.style.borderRadius = "12px";
-    img.style.marginTop = "12px";
     result.appendChild(img);
-
-    const download = document.createElement("a");
-    download.href = data.dataURI;
-    download.download = "nexora-ai-image.jpg";
-    download.innerText = "Download Image";
-    download.style.display = "block";
-    download.style.color = "#64d9ff";
-    download.style.margin = "15px 0";
-    result.appendChild(download);
 
     status.innerText = "Image generated successfully!";
   } catch (error) {
@@ -229,6 +247,75 @@ async function generateNexoraImage(button) {
     button.disabled = false;
   }
 }
+
+async function editNexoraPhoto(button) {
+  const file = document.getElementById("editPhoto").files[0];
+  const prompt = document.getElementById("editPrompt").value.trim();
+  const status = document.getElementById("imageStatus");
+  const result = document.getElementById("imageResult");
+
+  if (!file) {
+    status.innerText = "Please upload a photo.";
+    return;
+  }
+
+  if (!prompt) {
+    status.innerText = "Please describe the changes.";
+    return;
+  }
+
+  if (file.size > 4 * 1024 * 1024) {
+    status.innerText = "Photo must be smaller than 4 MB.";
+    return;
+  }
+
+  button.disabled = true;
+  status.innerText = "AI is editing your photo. Please wait...";
+  result.innerHTML = "";
+
+  try {
+    const image = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Could not read photo."));
+      reader.readAsDataURL(file);
+    });
+
+    const response = await fetch(EDIT_API, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({image, prompt})
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Editing failed.");
+
+    if (!data.imageUrl) throw new Error("No edited image received.");
+
+    const img = document.createElement("img");
+    img.src = data.imageUrl;
+    img.style.width = "100%";
+    img.style.borderRadius = "12px";
+    result.appendChild(img);
+
+    const link = document.createElement("a");
+    link.href = data.imageUrl;
+    link.target = "_blank";
+    link.innerText = "Open Edited Photo";
+    link.style.display = "block";
+    link.style.color = "#64d9ff";
+    link.style.margin = "15px 0";
+    result.appendChild(link);
+
+    status.innerText = "Photo edited successfully!";
+  } catch (error) {
+    status.innerText = "Editing Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+</script>
+
 </script>
 
 </body>
