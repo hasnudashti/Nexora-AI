@@ -161,5 +161,75 @@ button.innerText=mode==="writing"?"Generate Writing":inputId==="youtubeInput"?"C
 }
 </script>
 
+<script>
+const IMAGE_API = "https://nexora-ai.hasnudashti167.workers.dev/api/image";
+
+document.getElementById("image").innerHTML = `
+  <h2>🎨 Nexora Image AI</h2>
+  <p>Describe the image you want to create.</p>
+  <textarea id="imagePrompt" placeholder="Example: A beautiful mountain landscape at sunset..."></textarea>
+  <button id="generateImageBtn" onclick="generateNexoraImage(this)">Generate Image</button>
+  <div id="imageStatus" class="output">Your image will appear here.</div>
+  <div id="imageResult"></div>
+  <button class="back" onclick="goHome()">Back</button>
+`;
+
+async function generateNexoraImage(button) {
+  const prompt = document.getElementById("imagePrompt").value.trim();
+  const status = document.getElementById("imageStatus");
+  const result = document.getElementById("imageResult");
+
+  if (!prompt) {
+    status.innerText = "Please describe your image first.";
+    return;
+  }
+
+  button.disabled = true;
+  status.innerText = "Creating your image. Please wait...";
+  result.innerHTML = "";
+
+  try {
+    const response = await fetch(IMAGE_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: prompt })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Image generation failed.");
+    }
+
+    if (!data.dataURI) {
+      throw new Error("No image received.");
+    }
+
+    const img = document.createElement("img");
+    img.src = data.dataURI;
+    img.alt = "Nexora AI generated image";
+    img.style.width = "100%";
+    img.style.borderRadius = "12px";
+    img.style.marginTop = "12px";
+    result.appendChild(img);
+
+    const download = document.createElement("a");
+    download.href = data.dataURI;
+    download.download = "nexora-ai-image.jpg";
+    download.innerText = "Download Image";
+    download.style.display = "block";
+    download.style.color = "#64d9ff";
+    download.style.margin = "15px 0";
+    result.appendChild(download);
+
+    status.innerText = "Image generated successfully!";
+  } catch (error) {
+    status.innerText = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+</script>
+
 </body>
 </html>
