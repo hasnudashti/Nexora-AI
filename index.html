@@ -1,322 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexora AI</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif}
-header{padding:20px;background:#111a30;text-align:center}
-header h1{margin:0;color:#64d9ff}
-header p{color:#aab8d0;margin:8px 0 0}
-main{max-width:850px;margin:auto;padding:16px}
-h2{font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tile{background:#151f36;border:1px solid #293957;border-radius:13px;padding:18px 10px;text-align:center;cursor:pointer}
-.tile strong{display:block;margin-bottom:7px}
-.tile span{font-size:12px;color:#aab8d0}
-.panel{display:none;background:#111a30;border:1px solid #293957;border-radius:13px;padding:16px;margin-top:18px}
-.panel.active{display:block}
-textarea{width:100%;min-height:110px;background:#080d1b;color:white;border:1px solid #405271;border-radius:9px;padding:12px;font-size:16px;resize:vertical}
-button{background:#08a9d8;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:15px;margin-top:10px;cursor:pointer}
-button:disabled{opacity:.5}
-.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d1b;border-radius:9px;padding:12px;margin-top:14px;min-height:45px}
-.back{background:#394963}
-input{max-width:100%;margin-top:12px}
-footer{text-align:center;color:#8290a8;padding:25px;font-size:12px}
-@media(max-width:380px){.grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
 
-<header>
-<h1>✦ NEXORA AI</h1>
-<p>Your Personal AI Platform</p>
-</header>
+export default {
+  async fetch(request, env) {
+    const cors = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    };
 
-<main>
-<h2>Welcome to Nexora AI</h2>
-<p style="color:#aab8d0">Choose your AI assistant.</p>
+    function send(data, status = 200) {
+      return new Response(JSON.stringify(data), {
+        status,
+        headers: {
+          ...cors,
+          "Content-Type": "application/json"
+        }
+      });
+    }
 
-<div class="grid">
-<div class="tile" onclick="openPanel('chat')"><strong>💬 AI Chat</strong><span>Ask anything</span></div>
-<div class="tile" onclick="openPanel('writing')"><strong>✍️ Writing Assistant</strong><span>Write and improve</span></div>
-<div class="tile" onclick="openPanel('youtube')"><strong>▶ YouTube Assistant</strong><span>Ideas and scripts</span></div>
-<div class="tile" onclick="openPanel('image')"><strong>🎨 Image AI</strong><span>Image generation</span></div>
-<div class="tile" onclick="openPanel('video')"><strong>🎬 Video AI</strong><span>Video creation</span></div>
-<div class="tile" onclick="openPanel('editor')"><strong>✂️ Auto Video Editor</strong><span>Automatic editing</span></div>
-<div class="tile" onclick="openPanel('voice')"><strong>🎙 Voice AI</strong><span>Voice tools</span></div>
-<div class="tile" onclick="openPanel('bridge')"><strong>🌐 AI Bridge</strong><span>AI connections</span></div>
-</div>
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: cors });
+    }
 
-<div id="chat" class="panel">
-<h2>💬 AI Chat</h2>
-<textarea id="chatInput" placeholder="Write your question..."></textarea>
-<button onclick="sendAI('chat','chatInput','chatOutput',this)">Send</button>
-<div id="chatOutput" class="output">Your answer will appear here.</div>
-<button class="back" onclick="goHome()">Back</button>
-</div>
+    try {
+      const url = new URL(request.url);
 
-<div id="writing" class="panel">
-<h2>✍️ Writing Assistant</h2>
-<textarea id="writingInput" placeholder="What do you want to write?"></textarea>
-<button onclick="sendAI('writing','writingInput','writingOutput',this)">Generate Writing</button>
-<div id="writingOutput" class="output">Your writing will appear here.</div>
-<button class="back" onclick="goHome()">Back</button>
-</div>
+      if (request.method !== "POST") {
+        if (url.pathname === "/") {
+          return send({ message: "Nexora AI is running." });
+        }
+        return send({ error: "POST method required." }, 405);
+      }
 
-<div id="youtube" class="panel">
-<h2>▶ YouTube Assistant</h2>
-<textarea id="youtubeInput" placeholder="Enter your YouTube topic or video idea..."></textarea>
-<button onclick="sendAI('chat','youtubeInput','youtubeOutput',this)">Create YouTube Content</button>
-<div id="youtubeOutput" class="output">Your YouTube ideas and script will appear here.</div>
-<button class="back" onclick="goHome()">Back</button>
-</div>
+      const body = await request.json();
 
-<div id="image" class="panel">
-<h2>🎨 Image AI</h2>
-<p>Image generation service abhi connect karni baqi hai.</p>
-<button class="back" onclick="goHome()">Back</button>
-</div>
+      // IMAGE GENERATION
+      if (url.pathname === "/api/image") {
+        if (!env.AI) return send({ error: "AI binding missing." }, 500);
 
-<div id="video" class="panel">
-<h2>🎬 Video AI</h2>
-<p>Video generation service abhi connect karni baqi hai.</p>
-<p>Target format: YouTube 16:9, 10–20 minutes.</p>
-<button class="back" onclick="goHome()">Back</button>
-</div>
+        const prompt = String(body.prompt || "").trim();
+        if (!prompt) return send({ error: "Enter image description." }, 400);
 
-<div id="editor" class="panel">
-<h2>✂️ Automatic Video Editor</h2>
-<p>Video select kar sakte hain. Automatic editing backend abhi connect karna baqi hai.</p>
-<input type="file" id="videoFile" accept="video/*">
-<p>Default editing mode: Full Cinematic</p>
-<button class="back" onclick="goHome()">Back</button>
-</div>
+        const form = new FormData();
+        form.append("prompt", prompt);
+        form.append("width", "1024");
+        form.append("height", "1024");
 
-<div id="voice" class="panel">
-<h2>🎙 Voice AI</h2>
-<p>Voice generation aur speech recognition service abhi connect karni baqi hai.</p>
-<button class="back" onclick="goHome()">Back</button>
-</div>
+        const formResponse = new Response(form);
 
-<div id="bridge" class="panel">
-<h2>🌐 AI Bridge</h2>
-<p>OpenAI aur Gemini API connections abhi configure karni baqi hain. Private ChatGPT ya Gemini app chats automatic sync nahi hoti.</p>
-<button class="back" onclick="goHome()">Back</button>
-</div>
+        const result = await env.AI.run(
+          "@cf/black-forest-labs/flux-2-klein-4b",
+          {
+            multipart: {
+              body: formResponse.body,
+              contentType: formResponse.headers.get("content-type")
+            }
+          }
+        );
 
-</main>
-<footer>© 2026 Nexora AI</footer>
+        if (!result || !result.image) {
+          return send({ error: "Image generation failed." }, 502);
+        }
 
-<script>
-const API_URL="https://nexora-ai.hasnudashti167.workers.dev/api/chat";
+        return send({
+          dataURI: "data:image/jpeg;base64," + result.image
+        });
+      }
 
-function openPanel(id){
-document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-}
+      // PHOTO EDITING
+      if (url.pathname === "/api/image-edit") {
+        if (!env.AI) return send({ error: "AI binding missing." }, 500);
 
-function goHome(){
-document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-window.scrollTo(0,0);
-}
+        const prompt = String(body.prompt || "").trim();
+        let image = String(body.image || "").trim();
 
-async function sendAI(mode,inputId,outputId,button){
-const input=document.getElementById(inputId);
-const output=document.getElementById(outputId);
-const message=input.value.trim();
+        if (!prompt || !image) {
+          return send({ error: "Upload photo and enter instructions." }, 400);
+        }
 
-if(!message){
-output.innerText="Please enter your message first.";
-return;
-}
+        if (image.length > 7000000) {
+          return send({ error: "Photo is too large." }, 413);
+        }
 
-button.disabled=true;
-button.innerText="Please wait...";
-output.innerText="Nexora AI is thinking...";
+        const match = image.match(/^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/i);
 
-try{
-const response=await fetch(API_URL,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({message,mode})
-});
+        if (!match) {
+          return send({ error: "Invalid photo format." }, 400);
+        }
 
-const data=await response.json();
+        const binary = Uint8Array.from(
+          atob(match[2]),
+          c => c.charCodeAt(0)
+        );
 
-if(!response.ok){
-throw new Error(data.error||"AI connection failed");
-}
+        const form = new FormData();
+        form.append("prompt", prompt);
+        form.append("width", "1024");
+        form.append("height", "1024");
+        form.append(
+          "input_image_0",
+          new Blob([binary], { type: match[1].toLowerCase() === "jpg" ? "image/jpeg" : "image/" + match[1].toLowerCase() }),
+          "photo"
+        );
 
-output.innerText=data.reply||"No answer received.";
+        const formResponse = new Response(form);
 
-}catch(error){
-output.innerText="Connection Error: "+error.message;
-}finally{
-button.disabled=false;
-button.innerText=mode==="writing"?"Generate Writing":inputId==="youtubeInput"?"Create YouTube Content":"Send";
-}
-}
-</script>
+        const result = await env.AI.run(
+          "@cf/black-forest-labs/flux-2-klein-4b",
+          {
+            multipart: {
+              body: formResponse.body,
+              contentType: formResponse.headers.get("content-type")
+            }
+          }
+        );
 
+        if (!result || !result.image) {
+          return send({ error: "Photo editing failed." }, 502);
+        }
 
-<script>
-const IMAGE_API = "https://nexora-ai.hasnudashti167.workers.dev/api/image";
-const EDIT_API = "https://nexora-ai.hasnudashti167.workers.dev/api/image-edit";
+        return send({
+          dataURI: "data:image/jpeg;base64," + result.image
+        });
+      }
 
-document.getElementById("image").innerHTML = `
-<h2>🎨 Nexora Image AI</h2>
+      // CHAT
+      if (url.pathname !== "/api/chat") {
+        return send({ error: "Endpoint not found." }, 404);
+      }
 
-<h3>✨ Create New Image</h3>
-<textarea id="imagePrompt" placeholder="Describe your image..."></textarea>
-<button onclick="generateNexoraImage(this)">Generate Image</button>
+      if (!env.GROQ_API_KEY) {
+        return send({ error: "GROQ_API_KEY Secret missing." }, 500);
+      }
 
-<hr style="margin:22px 0;border-color:#293957">
+      const message = String(body.message || "").trim();
+      const mode = String(body.mode || "chat");
 
-<h3>🖼️ Upload & Edit Photo</h3>
-<input type="file" id="editPhoto" accept="image/jpeg,image/png,image/webp">
+      if (!message) return send({ error: "Enter a message." }, 400);
 
-<div id="photoPreview"></div>
+      let systemPrompt =
+        "You are Nexora AI, a helpful multilingual assistant. Reply in the same language as the user.";
 
-<textarea id="editPrompt" placeholder="Example: Change background to a beautiful beach..."></textarea>
+      if (mode === "writing") {
+        systemPrompt =
+          "You are Nexora AI Writing Assistant. Create clear professional writing in the user's language.";
+      }
 
-<button onclick="editNexoraPhoto(this)">Edit My Photo</button>
+      if (mode === "youtube") {
+        systemPrompt =
+          "You are Nexora AI YouTube Assistant. Create engaging video ideas, titles and scripts in the user's language.";
+      }
 
-<div id="imageStatus" class="output">Your result will appear here.</div>
-<div id="imageResult"></div>
+      const response = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + env.GROQ_API_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: "openai/gpt-oss-20b",
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: message }
+            ],
+            max_completion_tokens: 2048
+          })
+        }
+      );
 
-<button class="back" onclick="goHome()">Back</button>
-`;
+      const data = await response.json();
 
-document.getElementById("editPhoto").addEventListener("change", function() {
-  const preview = document.getElementById("photoPreview");
-  preview.innerHTML = "";
-  const file = this.files[0];
-  if (!file) return;
+      if (!response.ok) {
+        return send({
+          error: data.error?.message || "Groq API error."
+        }, 502);
+      }
 
-  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
-    document.getElementById("imageStatus").innerText = "Use JPG, PNG or WEBP.";
-    this.value = "";
-    return;
+      return send({
+        reply: data.choices?.[0]?.message?.content || "No answer received."
+      });
+
+    } catch (error) {
+      return send({
+        error: error.message || "Nexora AI Worker error."
+      }, 500);
+    }
   }
-
-  const img = document.createElement("img");
-  img.src = URL.createObjectURL(file);
-  img.style.width = "100%";
-  img.style.maxHeight = "300px";
-  img.style.objectFit = "contain";
-  preview.appendChild(img);
-});
-
-async function generateNexoraImage(button) {
-  const prompt = document.getElementById("imagePrompt").value.trim();
-  const status = document.getElementById("imageStatus");
-  const result = document.getElementById("imageResult");
-
-  if (!prompt) {
-    status.innerText = "Please describe your image.";
-    return;
-  }
-
-  button.disabled = true;
-  status.innerText = "Creating image...";
-  result.innerHTML = "";
-
-  try {
-    const response = await fetch(IMAGE_API, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({prompt})
-    });
-
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Generation failed.");
-
-    const img = document.createElement("img");
-    img.src = data.dataURI;
-    img.style.width = "100%";
-    img.style.borderRadius = "12px";
-    result.appendChild(img);
-
-    status.innerText = "Image generated successfully!";
-  } catch (error) {
-    status.innerText = "Error: " + error.message;
-  } finally {
-    button.disabled = false;
-  }
-}
-
-async function editNexoraPhoto(button) {
-  const file = document.getElementById("editPhoto").files[0];
-  const prompt = document.getElementById("editPrompt").value.trim();
-  const status = document.getElementById("imageStatus");
-  const result = document.getElementById("imageResult");
-
-  if (!file) {
-    status.innerText = "Please upload a photo.";
-    return;
-  }
-
-  if (!prompt) {
-    status.innerText = "Please describe the changes.";
-    return;
-  }
-
-  if (file.size > 4 * 1024 * 1024) {
-    status.innerText = "Photo must be smaller than 4 MB.";
-    return;
-  }
-
-  button.disabled = true;
-  status.innerText = "AI is editing your photo. Please wait...";
-  result.innerHTML = "";
-
-  try {
-    const image = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(new Error("Could not read photo."));
-      reader.readAsDataURL(file);
-    });
-
-    const response = await fetch(EDIT_API, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({image, prompt})
-    });
-
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Editing failed.");
-
-    if (!data.imageUrl) throw new Error("No edited image received.");
-
-    const img = document.createElement("img");
-    img.src = data.imageUrl;
-    img.style.width = "100%";
-    img.style.borderRadius = "12px";
-    result.appendChild(img);
-
-    const link = document.createElement("a");
-    link.href = data.imageUrl;
-    link.target = "_blank";
-    link.innerText = "Open Edited Photo";
-    link.style.display = "block";
-    link.style.color = "#64d9ff";
-    link.style.margin = "15px 0";
-    result.appendChild(link);
-
-    status.innerText = "Photo edited successfully!";
-  } catch (error) {
-    status.innerText = "Editing Error: " + error.message;
-  } finally {
-    button.disabled = false;
-  }
-}
-</script>
-
-</script>
-
-</body>
-</html>
+};
