@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,231 +6,159 @@
 <title>Nexora AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:#fff;font-family:Arial,sans-serif}
-header{padding:18px;background:#111a30;border-bottom:1px solid #263451}
-header h1{margin:0;color:#64b5ff}
-header p{margin:6px 0 0;color:#aab8d0;font-size:13px}
-.container{max-width:950px;margin:auto;padding:16px}
-.status{color:#75e6a1;font-size:13px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tool{background:#131e35;border:1px solid #293957;border-radius:12px;padding:15px;color:white;text-align:left;cursor:pointer}
-.tool strong{display:block;margin-bottom:6px;font-size:15px}
-.tool span{font-size:12px;color:#aebbd1}
-.tool.active{border-color:#48a7ff;background:#192b49}
-.panel{background:#111a30;border:1px solid #293957;border-radius:14px;padding:15px;margin-top:16px}
-h2{font-size:19px;margin:0 0 12px}
-textarea,input{width:100%;padding:13px;border-radius:9px;border:1px solid #344563;background:#080f20;color:white;font-size:15px}
-textarea{min-height:110px;resize:vertical}
-button.action{background:#1686ed;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;margin-top:10px;cursor:pointer}
+body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#111a30;text-align:center}
+header h1{margin:0;color:#64d9ff}
+header p{color:#aab8d0;margin:8px 0 0}
+main{max-width:850px;margin:auto;padding:16px}
+h2{font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:#151f36;border:1px solid #293957;border-radius:13px;padding:18px 10px;text-align:center;cursor:pointer}
+.tile strong{display:block;margin-bottom:7px}
+.tile span{font-size:12px;color:#aab8d0}
+.panel{display:none;background:#111a30;border:1px solid #293957;border-radius:13px;padding:16px;margin-top:18px}
+.panel.active{display:block}
+textarea{width:100%;min-height:110px;background:#080d1b;color:white;border:1px solid #405271;border-radius:9px;padding:12px;font-size:16px;resize:vertical}
+button{background:#08a9d8;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:15px;margin-top:10px;cursor:pointer}
 button:disabled{opacity:.5}
-#reply{white-space:pre-wrap;line-height:1.6;margin-top:14px;overflow-wrap:anywhere}
-.note{color:#aab8d0;font-size:13px;line-height:1.5}
-.filebox{border:1px dashed #526582;padding:16px;border-radius:10px;margin-top:10px}
-.hidden{display:none}
-footer{text-align:center;color:#7f8da6;padding:25px;font-size:12px}
-@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d1b;border-radius:9px;padding:12px;margin-top:14px;min-height:45px}
+.back{background:#394963}
+input{max-width:100%;margin-top:12px}
+footer{text-align:center;color:#8290a8;padding:25px;font-size:12px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>✦ NEXORA AI</h1>
-  <p>Your Personal AI Studio</p>
+<h1>✦ NEXORA AI</h1>
+<p>Your Personal AI Platform</p>
 </header>
 
-<div class="container">
-  <div class="status">● AI Chat Backend Connected</div>
+<main>
+<h2>Welcome to Nexora AI</h2>
+<p style="color:#aab8d0">Choose your AI assistant.</p>
 
-  <h2>AI Studio</h2>
-  <div class="grid">
-    <button class="tool active" onclick="openTool('chat',this)">
-      <strong>💬 AI Chat</strong>
-      <span>Ask anything</span>
-    </button>
-    <button class="tool" onclick="openTool('writing',this)">
-      <strong>✍️ Writing Assistant</strong>
-      <span>Emails, stories and scripts</span>
-    </button>
-    <button class="tool" onclick="openTool('youtube',this)">
-      <strong>▶ YouTube Assistant</strong>
-      <span>Titles, descriptions and ideas</span>
-    </button>
-    <button class="tool" onclick="openTool('image',this)">
-      <strong>🎨 Image AI</strong>
-      <span>Image generation and editing</span>
-    </button>
-    <button class="tool" onclick="openTool('video',this)">
-      <strong>🎬 Video AI</strong>
-      <span>Script to video creation</span>
-    </button>
-    <button class="tool" onclick="openTool('editor',this)">
-      <strong>🎞 Automatic Video Editor</strong>
-      <span>Upload and cinematic editing</span>
-    </button>
-    <button class="tool" onclick="openTool('voice',this)">
-      <strong>🎙 Voice AI</strong>
-      <span>Voice and speech tools</span>
-    </button>
-    <button class="tool" onclick="openTool('bridge',this)">
-      <strong>🔗 AI Bridge</strong>
-      <span>ChatGPT and Gemini connections</span>
-    </button>
-  </div>
-
-  <section class="panel" id="mainPanel">
-    <h2 id="panelTitle">💬 AI Chat</h2>
-    <p class="note" id="panelDescription">Chat with Nexora AI. Your messages are sent securely through your Cloudflare Worker.</p>
-    <textarea id="message" placeholder="Write your message here..."></textarea>
-    <button class="action" id="sendBtn" onclick="sendMessage()">Send Message</button>
-    <div id="reply"></div>
-  </section>
-
-  <section class="panel hidden" id="imagePanel">
-    <h2>🎨 Image AI</h2>
-    <p class="note">Image generation and editing service needs to be connected before this feature can create images.</p>
-    <textarea placeholder="Describe the image you want to create..." disabled></textarea>
-    <p class="note">Status: Service connection required.</p>
-  </section>
-
-  <section class="panel hidden" id="videoPanel">
-    <h2>🎬 Script to Video AI</h2>
-    <p class="note">Planned settings: YouTube landscape 16:9, video duration 10–20 minutes.</p>
-    <textarea placeholder="Your video script..." disabled></textarea>
-    <p class="note">Automatic scene generation and MP4 rendering require a video-generation service.</p>
-    <p class="note">Status: Service connection required.</p>
-  </section>
-
-  <section class="panel hidden" id="editorPanel">
-    <h2>🎞 Automatic Video Editor</h2>
-    <p class="note">Full Cinematic Editing is your default editing preference.</p>
-    <div class="filebox">
-      <label for="videoFile">Choose a video to prepare for editing</label>
-      <input id="videoFile" type="file" accept="video/*">
-      <p class="note" id="fileInfo">No video selected.</p>
-    </div>
-    <p class="note">Planned editing: remove silence, cut unwanted scenes, add captions, transitions, zoom, music and sound effects, then export MP4.</p>
-    <p class="note">Status: Video-processing service and storage connection required. Selecting a file here does not upload or edit it yet.</p>
-  </section>
-
-  <section class="panel hidden" id="voicePanel">
-    <h2>🎙 Voice AI</h2>
-    <p class="note">Speech recognition, text-to-speech and AI voice tools will be available after connecting a voice service.</p>
-    <p class="note">Status: Service connection required.</p>
-  </section>
-
-  <section class="panel hidden" id="bridgePanel">
-    <h2>🔗 AI Bridge</h2>
-    <p class="note">Nexora can be extended to connect OpenAI and Gemini APIs and maintain shared Nexora conversation history.</p>
-    <p class="note">This does not automatically synchronize private conversations inside the ChatGPT or Gemini apps.</p>
-    <p class="note">Status: Provider connections required.</p>
-  </section>
+<div class="grid">
+<div class="tile" onclick="openPanel('chat')"><strong>💬 AI Chat</strong><span>Ask anything</span></div>
+<div class="tile" onclick="openPanel('writing')"><strong>✍️ Writing Assistant</strong><span>Write and improve</span></div>
+<div class="tile" onclick="openPanel('youtube')"><strong>▶ YouTube Assistant</strong><span>Ideas and scripts</span></div>
+<div class="tile" onclick="openPanel('image')"><strong>🎨 Image AI</strong><span>Image generation</span></div>
+<div class="tile" onclick="openPanel('video')"><strong>🎬 Video AI</strong><span>Video creation</span></div>
+<div class="tile" onclick="openPanel('editor')"><strong>✂️ Auto Video Editor</strong><span>Automatic editing</span></div>
+<div class="tile" onclick="openPanel('voice')"><strong>🎙 Voice AI</strong><span>Voice tools</span></div>
+<div class="tile" onclick="openPanel('bridge')"><strong>🌐 AI Bridge</strong><span>AI connections</span></div>
 </div>
 
-<footer>NEXORA AI · Your Personal AI Studio</footer>
+<div id="chat" class="panel">
+<h2>💬 AI Chat</h2>
+<textarea id="chatInput" placeholder="Write your question..."></textarea>
+<button onclick="sendAI('chat','chatInput','chatOutput',this)">Send</button>
+<div id="chatOutput" class="output">Your answer will appear here.</div>
+<button class="back" onclick="goHome()">Back</button>
+</div>
+
+<div id="writing" class="panel">
+<h2>✍️ Writing Assistant</h2>
+<textarea id="writingInput" placeholder="What do you want to write?"></textarea>
+<button onclick="sendAI('writing','writingInput','writingOutput',this)">Generate Writing</button>
+<div id="writingOutput" class="output">Your writing will appear here.</div>
+<button class="back" onclick="goHome()">Back</button>
+</div>
+
+<div id="youtube" class="panel">
+<h2>▶ YouTube Assistant</h2>
+<textarea id="youtubeInput" placeholder="Enter your YouTube topic or video idea..."></textarea>
+<button onclick="sendAI('chat','youtubeInput','youtubeOutput',this)">Create YouTube Content</button>
+<div id="youtubeOutput" class="output">Your YouTube ideas and script will appear here.</div>
+<button class="back" onclick="goHome()">Back</button>
+</div>
+
+<div id="image" class="panel">
+<h2>🎨 Image AI</h2>
+<p>Image generation service abhi connect karni baqi hai.</p>
+<button class="back" onclick="goHome()">Back</button>
+</div>
+
+<div id="video" class="panel">
+<h2>🎬 Video AI</h2>
+<p>Video generation service abhi connect karni baqi hai.</p>
+<p>Target format: YouTube 16:9, 10–20 minutes.</p>
+<button class="back" onclick="goHome()">Back</button>
+</div>
+
+<div id="editor" class="panel">
+<h2>✂️ Automatic Video Editor</h2>
+<p>Video select kar sakte hain. Automatic editing backend abhi connect karna baqi hai.</p>
+<input type="file" id="videoFile" accept="video/*">
+<p>Default editing mode: Full Cinematic</p>
+<button class="back" onclick="goHome()">Back</button>
+</div>
+
+<div id="voice" class="panel">
+<h2>🎙 Voice AI</h2>
+<p>Voice generation aur speech recognition service abhi connect karni baqi hai.</p>
+<button class="back" onclick="goHome()">Back</button>
+</div>
+
+<div id="bridge" class="panel">
+<h2>🌐 AI Bridge</h2>
+<p>OpenAI aur Gemini API connections abhi configure karni baqi hain. Private ChatGPT ya Gemini app chats automatic sync nahi hoti.</p>
+<button class="back" onclick="goHome()">Back</button>
+</div>
+
+</main>
+<footer>© 2026 Nexora AI</footer>
 
 <script>
-const API_URL = "https://nexora-ai.hasnudashti167.workers.dev/api/chat";
+const API_URL="https://nexora-ai.hasnudashti167.workers.dev/api/chat";
 
-let currentMode = "chat";
-
-const titles = {
-  chat: ["💬 AI Chat","Ask Nexora AI anything. It can reply in your language."],
-  writing: ["✍️ Writing Assistant","Create emails, reports, stories, posts and scripts."],
-  youtube: ["▶ YouTube Assistant","Generate YouTube ideas, titles, descriptions and scripts."]
-};
-
-function openTool(mode, button) {
-  document.querySelectorAll(".tool").forEach(b => b.classList.remove("active"));
-  button.classList.add("active");
-
-  document.getElementById("mainPanel").classList.add("hidden");
-  ["imagePanel","videoPanel","editorPanel","voicePanel","bridgePanel"]
-    .forEach(id => document.getElementById(id).classList.add("hidden"));
-
-  if (titles[mode]) {
-    currentMode = mode;
-    document.getElementById("mainPanel").classList.remove("hidden");
-    document.getElementById("panelTitle").textContent = titles[mode][0];
-    document.getElementById("panelDescription").textContent = titles[mode][1];
-    document.getElementById("message").placeholder =
-      mode === "youtube" ? "Describe your YouTube video idea..." : "Write your message here...";
-    document.getElementById("reply").textContent = "";
-  } else {
-    const ids = {
-      image:"imagePanel",
-      video:"videoPanel",
-      editor:"editorPanel",
-      voice:"voicePanel",
-      bridge:"bridgePanel"
-    };
-    document.getElementById(ids[mode]).classList.remove("hidden");
-  }
+function openPanel(id){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 }
 
-async function sendMessage() {
-  const input = document.getElementById("message");
-  const reply = document.getElementById("reply");
-  const btn = document.getElementById("sendBtn");
-
-  let message = input.value.trim();
-  if (!message) {
-    reply.textContent = "Please enter a message.";
-    return;
-  }
-
-  if (currentMode === "youtube") {
-    message = "Act as a YouTube assistant. Help with video ideas, catchy titles, descriptions, tags and scripts as requested. User request: " + message;
-  }
-
-  btn.disabled = true;
-  btn.textContent = "Thinking...";
-  reply.textContent = "Nexora AI is preparing your answer...";
-
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({
-        message: message,
-        mode: currentMode === "writing" ? "writing" : "chat"
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "AI connection failed.");
-    }
-
-    reply.textContent = data.reply || "No answer received.";
-
-  } catch (error) {
-    reply.textContent = "Connection Error: " + error.message;
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Send Message";
-  }
+function goHome(){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+window.scrollTo(0,0);
 }
 
-document.getElementById("message").addEventListener("keydown", function(event) {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
+async function sendAI(mode,inputId,outputId,button){
+const input=document.getElementById(inputId);
+const output=document.getElementById(outputId);
+const message=input.value.trim();
+
+if(!message){
+output.innerText="Please enter your message first.";
+return;
+}
+
+button.disabled=true;
+button.innerText="Please wait...";
+output.innerText="Nexora AI is thinking...";
+
+try{
+const response=await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message,mode})
 });
 
-document.getElementById("videoFile").addEventListener("change", function() {
-  const file = this.files[0];
-  const info = document.getElementById("fileInfo");
+const data=await response.json();
 
-  if (!file) {
-    info.textContent = "No video selected.";
-    return;
-  }
+if(!response.ok){
+throw new Error(data.error||"AI connection failed");
+}
 
-  info.textContent = "Selected: " + file.name +
-    " | Size: " + (file.size / (1024 * 1024)).toFixed(2) + " MB. Not uploaded.";
-});
+output.innerText=data.reply||"No answer received.";
+
+}catch(error){
+output.innerText="Connection Error: "+error.message;
+}finally{
+button.disabled=false;
+button.innerText=mode==="writing"?"Generate Writing":inputId==="youtubeInput"?"Create YouTube Content":"Send";
+}
+}
 </script>
 
 </body>
