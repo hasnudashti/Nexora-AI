@@ -1,59 +1,59 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
 <title>Nexora AI Studio</title>
 <style>
+:root{--bg:#080d1b;--panel:#111a30;--card:#192644;--line:#293858;--text:#fff;--muted:#aebbd7;--accent:#7187ff;--accent2:#91a4ff}
 *{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:#fff;font-family:Arial,sans-serif}
-header{padding:17px;background:#111a30;border-bottom:1px solid #293858;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#91a4ff}
-header small{color:#aab5d1}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:bold;color:var(--accent2)}
+header small,.small{color:var(--muted);font-size:12px}
 main{max-width:1050px;margin:auto;padding:18px}
-h1{font-size:27px}
-h2{font-size:21px}
-p{color:#aebbd7;line-height:1.5}
-.tabs{display:flex;gap:8px;overflow:auto;margin:20px 0}
-button{background:#26375b;color:white;border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}
-button.active,.primary{background:#687fff}
-button:disabled{opacity:.5}
-.panel{display:none;background:#111a30;border:1px solid #293858;border-radius:14px;padding:16px;margin-bottom:16px}
+h1{font-size:27px;margin-bottom:8px}h2{font-size:21px;margin-top:0}h3{font-size:17px}
+p{color:var(--muted);line-height:1.5}
+button{background:#26375b;color:white;border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
+button.active,button.primary{background:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .panel.active{display:block}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#080d1b;color:white;border:1px solid #35466c;border-radius:8px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;background:var(--bg);color:white;border:1px solid #35466c;border-radius:8px}
 textarea{min-height:100px;resize:vertical}
-.result{background:#080d1b;border:1px solid #293858;border-radius:10px;padding:14px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+label{display:block;margin-top:10px;color:#dce4ff;font-weight:bold;font-size:13px}
+.result{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
 .result img,.result video{max-width:100%;border-radius:10px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tool{background:#192644;padding:13px;border-radius:10px}
+.tool{background:var(--card);padding:13px;border-radius:10px}
 .tool b{display:block;margin-bottom:5px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:20px 0;padding-bottom:5px}
+.tabs button{white-space:nowrap}
 video{width:100%;background:#000;border-radius:10px;max-height:400px}
-.track{background:#080d1b;border:1px solid #35466c;border-radius:9px;padding:10px;margin:8px 0}
-.clip{background:#263b70;padding:12px;margin:6px 0;border-radius:7px;overflow-wrap:anywhere}
-.small{font-size:12px;color:#aab5d1}
-.status{color:#91a4ff;margin-top:10px;overflow-wrap:anywhere}
-@media(max-width:500px){main{padding:12px}.grid{grid-template-columns:1fr}h1{font-size:23px}button{padding:11px}}
+.track{background:var(--bg);border:1px solid #35466c;border-radius:9px;padding:10px;margin:8px 0}
+.clip{background:#263b70;padding:12px;margin:7px 0;border-radius:7px;overflow-wrap:anywhere;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.status{color:var(--accent2);margin-top:10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scene{border:1px solid var(--line);border-radius:9px;padding:12px;margin:9px 0;background:#0c1428}
+.scene b{color:#dce4ff}
+.scene p{margin:7px 0}
+a{color:#aebdff;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:560px){main{padding:12px}.grid,.row{grid-template-columns:1fr}h1{font-size:23px}button{padding:11px}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">✦ NEXORA AI</div>
- <small>AI Creative Studio</small>
-</header>
-
+<header><div class="logo">✦ NEXORA AI</div><small>AI Creative Studio</small></header>
 <main>
 <h1>Welcome to Nexora AI</h1>
-<p>Your all-in-one AI creative studio. Create, edit and explore.</p>
-
+<p>Your all-in-one AI creative studio. Create, write, plan and edit.</p>
 <div class="grid">
- <div class="tool"><b>🤖 AI Chat</b><small>Ask anything</small></div>
- <div class="tool"><b>🎨 Image AI</b><small>Generate images</small></div>
- <div class="tool"><b>✍️ Writing</b><small>Create content</small></div>
- <div class="tool"><b>🎬 Video Studio</b><small>Edit your videos</small></div>
+ <div class="tool"><b>🤖 AI Chat</b><small>Ask questions and get answers</small></div>
+ <div class="tool"><b>🎨 Image AI</b><small>Image generation interface</small></div>
+ <div class="tool"><b>✍️ Writing</b><small>Create content and ideas</small></div>
+ <div class="tool"><b>🎬 Video Studio</b><small>Plan and generate video clips</small></div>
 </div>
-
 <div class="tabs">
  <button class="active" onclick="showTab('chat',this)">AI Chat</button>
  <button onclick="showTab('writing',this)">Writing</button>
@@ -81,73 +81,98 @@ video{width:100%;background:#000;border-radius:10px;max-height:400px}
 <h2>▶ YouTube Assistant</h2>
 <textarea id="youtubeInput" placeholder="Enter your video topic..."></textarea>
 <button class="primary" onclick="askAI('youtube','youtubeInput','youtubeResult')">Create YouTube Content</button>
-<div id="youtubeResult" class="result">Ideas, titles and scripts will appear here.</div>
+<div id="youtubeResult" class="result">YouTube ideas, titles and scripts will appear here.</div>
 </section>
 
 <section id="image" class="panel">
 <h2>🎨 AI Image Generator</h2>
+<p>The image API route is not present in the current Worker version. This panel is ready for it once that backend route is added.</p>
 <textarea id="imagePrompt" placeholder="Describe the image you want..."></textarea>
 <button class="primary" onclick="generateImage()">Generate Image</button>
-<div id="imageResult" class="result">Your generated image will appear here.</div>
+<div id="imageResult" class="result">Image generation is not connected to the current Worker.</div>
 </section>
 
 <section id="photo" class="panel">
 <h2>📸 AI Photo Editor</h2>
+<p>The photo-edit API route is not present in the current Worker version.</p>
 <input type="file" id="photoFile" accept="image/*">
 <textarea id="photoPrompt" placeholder="Describe how you want to edit your photo..."></textarea>
 <button class="primary" onclick="editPhoto()">Edit Photo</button>
-<div id="photoResult" class="result">Your edited photo will appear here.</div>
+<div id="photoResult" class="result">Photo editing is not connected to the current Worker.</div>
 </section>
 
 <section id="video" class="panel">
 <h2>🎬 Nexora AI Video Studio</h2>
-<p>Upload your clips and arrange them into a video.</p>
+<p>Make a 10-minute video plan, generate individual AI clips, then arrange your own uploaded clips for browser export. AI video generation may use paid provider credits.</p>
 
-<label>Upload multiple video clips</label>
+<h3>1. AI video planner — 10 minutes</h3>
+<label for="videoTopic">Video topic</label>
+<textarea id="videoTopic" placeholder="Example: The history of the universe explained for beginners"></textarea>
+<div class="row">
+ <div><label for="videoStyle">Visual style</label>
+ <select id="videoStyle">
+  <option value="realistic">Realistic / Cinematic</option>
+  <option value="documentary">Documentary</option>
+  <option value="cartoon">Cartoon</option>
+  <option value="anime">Anime</option>
+  <option value="3d">3D Animation</option>
+  <option value="custom">Custom / Other</option>
+ </select></div>
+ <div><label for="videoLanguage">Language</label>
+ <select id="videoLanguage"><option value="English">English</option><option value="Urdu">Urdu</option><option value="Hindi">Hindi</option></select></div>
+</div>
+<div class="row">
+ <div><label for="videoAspect">Aspect ratio</label>
+ <select id="videoAspect"><option value="16:9">16:9 YouTube</option><option value="9:16">9:16 Shorts / Reels</option><option value="1:1">1:1 Square</option></select></div>
+ <div><label>Duration</label><input value="10 minutes (600 seconds)" disabled></div>
+</div>
+<button class="primary" id="planBtn" onclick="createVideoPlan()">✨ Create 10-minute video plan</button>
+<div id="planStatus" class="status"></div>
+<div id="planResult" class="result">Your AI video plan and scenes will appear here.</div>
+
+<hr>
+<h3>2. Generate an AI video clip</h3>
+<p>Generate clips scene by scene from the visual prompts above. A 10-minute video requires many clips; generation may take time and credits. Generate a short test clip first.</p>
+<label for="clipPrompt">Clip prompt</label>
+<textarea id="clipPrompt" placeholder="Enter one scene's visual prompt..."></textarea>
+<div class="row">
+ <div><label for="clipDuration">Clip duration (seconds)</label><select id="clipDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div>
+ <div><label for="clipStyle">Clip style</label><select id="clipStyle"><option value="realistic">Realistic</option><option value="cinematic">Cinematic</option><option value="documentary">Documentary</option><option value="cartoon">Cartoon</option><option value="anime">Anime</option><option value="3d">3D Animation</option><option value="custom">Custom</option></select></div>
+</div>
+<button class="primary" id="generateClipBtn" onclick="generateAIClip()">🎥 Generate AI clip</button>
+<div id="clipStatus" class="status"></div>
+<div id="clipResult" class="result">Generated clip status and download links will appear here.</div>
+
+<hr>
+<h3>3. Upload and arrange video clips</h3>
+<label for="videoFiles">Upload multiple video clips</label>
 <input type="file" id="videoFiles" accept="video/*" multiple>
-
 <div id="videoStatus" class="status">No clips uploaded yet.</div>
-
 <h3>Video Preview</h3>
 <video id="preview" controls playsinline></video>
-
-<h3>Timeline Editor</h3>
-<div class="track">
-<b>🎞 Video Track</b>
-<div id="timeline"></div>
-</div>
-
-<div class="track">
-<b>🎵 Music Track</b>
-<input type="file" id="musicFile" accept="audio/*">
-<p class="small">Music file selection is available. Mixing music into exported video will be added in a later version.</p>
-</div>
-
-<div class="track">
-<b>🎙 Voice Over</b>
-<input type="file" id="voiceFile" accept="audio/*">
-<p class="small">Voice-over upload selection.</p>
-</div>
-
-<div class="track">
-<b>💬 Subtitles</b>
-<textarea id="subtitles" placeholder="Write your subtitles here..."></textarea>
-<p class="small">Subtitle text is saved in the editor, but is not yet burned into the exported video.</p>
-</div>
-
+<div class="track"><b>🎞 Video Track</b><div id="timeline"></div></div>
+<div class="track"><b>🎵 Music Track</b><input type="file" id="musicFile" accept="audio/*"><p class="small">Music can be selected, but is not mixed into the current export.</p></div>
+<div class="track"><b>🎙 Voice Over</b><input type="file" id="voiceFile" accept="audio/*"><p class="small">Voice-over can be selected, but is not mixed into the current export.</p></div>
+<div class="track"><b>💬 Subtitles</b><textarea id="subtitles" placeholder="Write subtitles here..."></textarea><p class="small">Subtitles are not yet burned into the exported video.</p></div>
 <button onclick="autoArrange()">✨ Auto Arrange Clips</button>
 <button onclick="playAll()">▶ Play Video</button>
-<button class="primary" onclick="exportVideo()" id="exportBtn">⬇ Export Video</button>
-
+<button class="primary" onclick="exportVideo()" id="exportBtn">⬇ Export Uploaded Clips</button>
 <div id="exportStatus" class="status"></div>
-<p class="small">Export uses browser-supported WebM format. MP4 export and advanced transitions are not yet included.</p>
+<p class="small">Browser export creates WebM, not MP4. This export currently joins uploaded clips only; it does not include AI-generated provider downloads, music, voice-over, subtitles, or advanced transitions.</p>
 </section>
-
 <p class="small" style="text-align:center;margin-top:30px">© 2026 Nexora AI Studio</p>
 </main>
 
 <script>
 const API="https://nexora-ai.hasnudashti167.workers.dev";
+let currentPlan=null;
+let currentProjectId=null;
+let clips=[];
+let current=0;
+let exporting=false;
+const preview=document.getElementById("preview");
+const timeline=document.getElementById("timeline");
+const videoFiles=document.getElementById("videoFiles");
 
 function showTab(id,btn){
  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
@@ -156,15 +181,15 @@ function showTab(id,btn){
  btn.classList.add("active");
 }
 
+async function request(path,options={}){
+ const response=await fetch(API+path,options);
+ let data={};
+ try{data=await response.json();}catch(e){throw new Error("Server returned an unreadable response.");}
+ if(!response.ok)throw new Error(data.error||data.message||("Request failed ("+response.status+")"));
+ return data;
+}
 async function post(path,data){
- const r=await fetch(API+path,{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify(data)
- });
- const result=await r.json();
- if(!r.ok)throw new Error(result.error||"Request failed");
- return result;
+ return request(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
 }
 
 async function askAI(mode,inputId,resultId){
@@ -175,219 +200,185 @@ async function askAI(mode,inputId,resultId){
  out.textContent="Nexora AI is thinking...";
  try{
   const data=await post("/api/chat",{message,mode});
-  out.textContent=data.reply||"No answer received.";
+  out.textContent=data.answer||data.reply||"No answer received. Check the Worker response.";
  }catch(e){out.textContent="Error: "+e.message;}
 }
 
 async function generateImage(){
- const prompt=document.getElementById("imagePrompt").value.trim();
- const out=document.getElementById("imageResult");
- if(!prompt){out.textContent="Enter an image description.";return;}
- out.textContent="Generating image...";
- try{
-  const data=await post("/api/image",{prompt});
-  if(!data.dataURI)throw new Error("No image received");
-  out.innerHTML="";
-  const img=document.createElement("img");
-  img.src=data.dataURI;
-  img.alt="Generated image";
-  out.appendChild(img);
-  const a=document.createElement("a");
-  a.href=data.dataURI;
-  a.download="nexora-image.jpg";
-  a.textContent="Download Image";
-  a.style.display="block";
-  a.style.marginTop="12px";
-  out.appendChild(a);
- }catch(e){out.textContent="Error: "+e.message;}
+ document.getElementById("imageResult").textContent="Image generation is unavailable because /api/image is not included in the current Worker. The Worker must be updated before this button can work.";
 }
-
 async function editPhoto(){
- const file=document.getElementById("photoFile").files[0];
- const prompt=document.getElementById("photoPrompt").value.trim();
- const out=document.getElementById("photoResult");
- if(!file||!prompt){out.textContent="Select a photo and enter editing instructions.";return;}
- if(file.size>4*1024*1024){out.textContent="Please choose a photo under 4 MB.";return;}
- out.textContent="Editing photo...";
- try{
-  const image=await new Promise((resolve,reject)=>{
-   const reader=new FileReader();
-   reader.onload=()=>resolve(reader.result);
-   reader.onerror=reject;
-   reader.readAsDataURL(file);
-  });
-  const data=await post("/api/image-edit",{image,prompt});
-  if(!data.dataURI)throw new Error("No edited image received");
-  out.innerHTML="";
-  const img=document.createElement("img");
-  img.src=data.dataURI;
-  img.alt="Edited photo";
-  out.appendChild(img);
-  const a=document.createElement("a");
-  a.href=data.dataURI;
-  a.download="nexora-edited.jpg";
-  a.textContent="Download Edited Photo";
-  a.style.display="block";
-  a.style.marginTop="12px";
-  out.appendChild(a);
- }catch(e){out.textContent="Error: "+e.message;}
+ document.getElementById("photoResult").textContent="Photo editing is unavailable because /api/image-edit is not included in the current Worker. The Worker must be updated before this button can work.";
 }
 
-/* VIDEO STUDIO */
-let clips=[];
-let current=0;
-let exporting=false;
-const preview=document.getElementById("preview");
-const timeline=document.getElementById("timeline");
-const videoFiles=document.getElementById("videoFiles");
+async function createVideoPlan(){
+ const topic=document.getElementById("videoTopic").value.trim();
+ const status=document.getElementById("planStatus");
+ const result=document.getElementById("planResult");
+ const btn=document.getElementById("planBtn");
+ if(!topic){status.textContent="Please enter a video topic.";return;}
+ btn.disabled=true;status.textContent="Creating your 10-minute plan...";result.textContent="";
+ try{
+  const data=await post("/api/video/script",{
+   topic:topic,
+   style:document.getElementById("videoStyle").value,
+   language:document.getElementById("videoLanguage").value
+  });
+  currentPlan=data;
+  const scenes=data.scenes||(data.plan&&data.plan.scenes)||[];
+  if(!scenes.length){result.textContent=JSON.stringify(data,null,2);status.textContent="Plan response received, but no scenes were found.";return;}
+  const title=data.title||(data.plan&&data.plan.title)||"Your video plan";
+  const heading=document.createElement("h3");heading.textContent=title;result.appendChild(heading);
+  const info=document.createElement("p");info.textContent="Scenes: "+scenes.length+" | Total: 10 minutes";result.appendChild(info);
+  scenes.forEach((scene,i)=>{
+   const card=document.createElement("div");card.className="scene";
+   const name=document.createElement("b");name.textContent="Scene "+(scene.scene_number||scene.scene||i+1)+" — "+(scene.duration||scene.duration_seconds||10)+" sec";
+   const narration=document.createElement("p");narration.textContent="Narration: "+(scene.narration||"");
+   const visual=document.createElement("p");visual.textContent="Visual prompt: "+(scene.visual_prompt||scene.prompt||"");
+   card.append(name,narration,visual);
+   if(scene.subtitle){const sub=document.createElement("p");sub.textContent="Subtitle: "+scene.subtitle;card.appendChild(sub);}
+   const use=document.createElement("button");use.textContent="Use this visual prompt";use.onclick=()=>{document.getElementById("clipPrompt").value=scene.visual_prompt||scene.prompt||"";document.getElementById("clipDuration").value=String(Math.min(15,Math.max(5,Number(scene.duration||scene.duration_seconds||10))));document.getElementById("clipStyle").value=document.getElementById("videoStyle").value;};
+   card.appendChild(use);result.appendChild(card);
+  });
+  status.textContent="Video plan created. Choose a scene prompt to generate its clip.";
+ }catch(e){status.textContent="Plan error: "+e.message;}
+ finally{btn.disabled=false;}
+}
+
+async function generateAIClip(){
+ const prompt=document.getElementById("clipPrompt").value.trim();
+ const status=document.getElementById("clipStatus");
+ const result=document.getElementById("clipResult");
+ const btn=document.getElementById("generateClipBtn");
+ if(!prompt){status.textContent="Enter a clip prompt first.";return;}
+ btn.disabled=true;status.textContent="Sending clip generation request...";
+ try{
+  const data=await post("/api/video/generate",{
+   prompt:prompt,
+   duration:Number(document.getElementById("clipDuration").value),
+   style:document.getElementById("clipStyle").value,
+   aspect_ratio:document.getElementById("videoAspect").value,
+   name:"Nexora AI clip"
+  });
+  currentProjectId=data.project_id||data.projectId||(data.project&&data.project.id)||null;
+  result.textContent="Generation request accepted.\nProject ID: "+(currentProjectId||"Not returned")+"\nStatus: "+(data.status||"submitted")+"\nCredits charged: "+(data.credits_charged??data.creditsCharged??"Not provided");
+  if(currentProjectId){
+   status.textContent="Clip job submitted. Checking status...";
+   await checkClipStatus();
+  }else{
+   status.textContent="Request sent, but no project ID was returned. Check Worker response.";
+   result.textContent+="\n\nFull response:\n"+JSON.stringify(data,null,2);
+  }
+ }catch(e){status.textContent="Generation error: "+e.message;}
+ finally{btn.disabled=false;}
+}
+
+async function checkClipStatus(){
+ const status=document.getElementById("clipStatus");
+ const result=document.getElementById("clipResult");
+ if(!currentProjectId){status.textContent="No active project ID.";return;}
+ status.textContent="Checking generation status...";
+ try{
+  const data=await request("/api/video/status?id="+encodeURIComponent(currentProjectId));
+  const project=data.project||data;
+  const state=project.status||data.status||"unknown";
+  result.textContent="Project ID: "+currentProjectId+"\nStatus: "+state+"\n\n"+JSON.stringify(project,null,2);
+  const links=[];
+  function scan(value){
+   if(!value||typeof value!=="object")return;
+   if(Array.isArray(value)){value.forEach(scan);return;}
+   Object.keys(value).forEach(k=>{
+    const v=value[k];
+    if(typeof v==="string"&&/^https?:\/\//i.test(v)&&/(url|download|video|mp4)/i.test(k))links.push({name:k,url:v});
+    else if(v&&typeof v==="object")scan(v);
+   });
+  }
+  scan(project.downloads||data.downloads||project);
+  if(links.length){
+   const wrap=document.createElement("div");wrap.style.marginTop="10px";
+   links.forEach(item=>{const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener";a.textContent="Open "+item.name+" download";a.style.display="block";a.style.margin="8px 0";wrap.appendChild(a);});
+   result.appendChild(wrap);
+  }
+  status.textContent="Latest status: "+state;
+ }catch(e){status.textContent="Status check error: "+e.message;}
+}
 
 videoFiles.addEventListener("change",()=>{
  clips.forEach(c=>URL.revokeObjectURL(c.url));
- clips=Array.from(videoFiles.files).map((file,index)=>({
-  file,url:URL.createObjectURL(file),name:file.name
- }));
- current=0;
- drawTimeline();
- loadClip();
- document.getElementById("videoStatus").textContent=
- clips.length+" clips uploaded.";
+ clips=Array.from(videoFiles.files).map(file=>({file,url:URL.createObjectURL(file),name:file.name}));
+ current=0;drawTimeline();loadClip();
+ document.getElementById("videoStatus").textContent=clips.length+" clips uploaded.";
 });
-
 function drawTimeline(){
  timeline.innerHTML="";
  clips.forEach((clip,index)=>{
-  const div=document.createElement("div");
-  div.className="clip";
-  const name=document.createElement("b");
-  name.textContent=(index+1)+". "+clip.name;
-  const btn=document.createElement("button");
-  btn.textContent="Preview";
-  btn.style.marginLeft="8px";
-  btn.onclick=()=>{current=index;loadClip();};
-  div.append(name,btn);
-  timeline.appendChild(div);
+  const div=document.createElement("div");div.className="clip";
+  const name=document.createElement("b");name.textContent=(index+1)+". "+clip.name;
+  const btn=document.createElement("button");btn.textContent="Preview";btn.onclick=()=>{current=index;loadClip();};
+  div.append(name,btn);timeline.appendChild(div);
  });
 }
-
-function loadClip(){
- if(!clips.length)return;
- preview.src=clips[current].url;
- preview.load();
-}
-
+function loadClip(){if(!clips.length)return;preview.src=clips[current].url;preview.load();}
 function autoArrange(){
  if(!clips.length){alert("Upload video clips first.");return;}
  clips.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
- current=0;
- drawTimeline();
- loadClip();
- document.getElementById("videoStatus").textContent=
- "Clips arranged by file name. You can preview each clip.";
+ current=0;drawTimeline();loadClip();
+ document.getElementById("videoStatus").textContent="Clips arranged by file name.";
 }
-
 function playAll(){
  if(!clips.length){alert("Upload video clips first.");return;}
- current=0;
- loadClip();
- preview.play().catch(()=>{});
+ current=0;loadClip();preview.play().catch(()=>{});
 }
-
 preview.addEventListener("ended",()=>{
- if(current<clips.length-1){
-  current++;
-  loadClip();
-  preview.play().catch(()=>{});
- }
+ if(current<clips.length-1){current++;loadClip();preview.play().catch(()=>{});}
 });
 
 async function exportVideo(){
  if(exporting)return;
  if(!clips.length){alert("Upload video clips first.");return;}
  if(!HTMLCanvasElement.prototype.captureStream||!window.MediaRecorder){
-  alert("Video export is not supported in this browser. Try a supported desktop browser.");
-  return;
+  alert("Video export is not supported by this browser.");return;
  }
-
  exporting=true;
  const btn=document.getElementById("exportBtn");
  const status=document.getElementById("exportStatus");
- btn.disabled=true;
- status.textContent="Preparing video...";
-
- const canvas=document.createElement("canvas");
- canvas.width=1280;
- canvas.height=720;
- const ctx=canvas.getContext("2d");
- const stream=canvas.captureStream(25);
- let recorder;
- let chunks=[];
-
+ btn.disabled=true;status.textContent="Preparing video...";
+ const canvas=document.createElement("canvas");canvas.width=1280;canvas.height=720;
+ const ctx=canvas.getContext("2d");const stream=canvas.captureStream(25);
+ let recorder;let chunks=[];
  try{
-  const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
-   ?"video/webm;codecs=vp9":"video/webm";
+  const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
   recorder=new MediaRecorder(stream,{mimeType:mime});
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-
-  const done=new Promise((resolve,reject)=>{
-   recorder.onstop=resolve;
-   recorder.onerror=()=>reject(new Error("Recording failed"));
-  });
-
+  const done=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=()=>reject(new Error("Recording failed"));});
   recorder.start();
   for(let i=0;i<clips.length;i++){
    status.textContent="Exporting clip "+(i+1)+" of "+clips.length;
-   const video=document.createElement("video");
-   video.src=clips[i].url;
-   video.muted=true;
-   video.playsInline=true;
-   await new Promise((resolve,reject)=>{
-    video.onloadedmetadata=resolve;
-    video.onerror=()=>reject(new Error("Could not load "+clips[i].name));
-    video.load();
-   });
+   const video=document.createElement("video");video.src=clips[i].url;video.muted=true;video.playsInline=true;
+   await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error("Could not load "+clips[i].name));video.load();});
    await video.play();
    await new Promise(resolve=>{
-    let last=0;
-    function frame(now){
-     ctx.fillStyle="#000";
-     ctx.fillRect(0,0,canvas.width,canvas.height);
+    function frame(){
+     ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);
      const scale=Math.min(canvas.width/video.videoWidth,canvas.height/video.videoHeight);
-     const w=video.videoWidth*scale;
-     const h=video.videoHeight*scale;
+     const w=video.videoWidth*scale,h=video.videoHeight*scale;
      ctx.drawImage(video,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
      if(video.ended){resolve();return;}
-     if(now-last>30){last=now;}
      requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
    });
-   video.pause();
-   video.removeAttribute("src");
-   video.load();
+   video.pause();video.removeAttribute("src");video.load();
   }
-
-  recorder.stop();
-  await done;
-  stream.getTracks().forEach(t=>t.stop());
-  const blob=new Blob(chunks,{type:"video/webm"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="Nexora-AI-Video.webm";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  status.textContent="Video export complete. Download started.";
+  recorder.stop();await done;stream.getTracks().forEach(t=>t.stop());
+  const blob=new Blob(chunks,{type:"video/webm"});const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="Nexora-AI-Video.webm";document.body.appendChild(a);a.click();a.remove();
+  status.textContent="WebM export complete. Download should start.";
   setTimeout(()=>URL.revokeObjectURL(url),60000);
-
  }catch(e){
   if(recorder&&recorder.state!=="inactive")recorder.stop();
-  stream.getTracks().forEach(t=>t.stop());
-  status.textContent="Export error: "+e.message;
- }finally{
-  exporting=false;
-  btn.disabled=false;
- }
+  stream.getTracks().forEach(t=>t.stop());status.textContent="Export error: "+e.message;
+ }finally{exporting=false;btn.disabled=false;}
 }
 </script>
 </body>
